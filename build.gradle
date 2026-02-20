@@ -1,0 +1,85 @@
+plugins {
+    id 'java'
+    id('xyz.jpenilla.run-paper') version '2.3.1'
+}
+
+group = 'dev.moonaticks'
+version = '2.0.0'
+
+repositories {
+    mavenCentral()
+    maven {
+        name = 'papermc-repo'
+        url = 'https://repo.papermc.io/repository/maven-public/'
+    }
+    maven {
+        name = 'itemsadder'
+        url = 'https://maven.devs.beer/'
+    }
+}
+
+dependencies {
+    compileOnly('io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT')
+
+    def iaLocal = file('api-itemsadder-4.0.10.jar')
+    if (iaLocal.exists()) {
+        compileOnly(files(iaLocal))
+    } else {
+        compileOnly('dev.lone:api-itemsadder:4.0.10')
+    }
+}
+
+def targetJavaVersion = 21
+java {
+    def javaVersion = JavaVersion.toVersion(targetJavaVersion)
+    sourceCompatibility = javaVersion
+    targetCompatibility = javaVersion
+    if (JavaVersion.current() < javaVersion) {
+        toolchain.languageVersion = JavaLanguageVersion.of(targetJavaVersion)
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src/main/java']
+            include 'dev/moonaticks/sliceboard/SliceBoardPlugin.java'
+            include 'dev/moonaticks/sliceboard/commands/**'
+            include 'dev/moonaticks/sliceboard/listeners/**'
+            include 'dev/moonaticks/sliceboard/managers/**'
+            include 'dev/moonaticks/sliceboard/utils/**'
+        }
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release.set(targetJavaVersion)
+}
+
+tasks {
+    runServer {
+        minecraftVersion('1.21.11')
+    }
+    compileTestJava {
+        enabled = false
+    }
+    processTestResources {
+        enabled = false
+    }
+    testClasses {
+        enabled = false
+    }
+    test {
+        enabled = false
+    }
+}
+
+processResources {
+    def props = [version: version]
+    inputs.properties props
+    filteringCharset 'UTF-8'
+    filesMatching('plugin.yml') {
+        expand props
+    }
+}

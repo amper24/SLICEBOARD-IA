@@ -1,0 +1,15 @@
+debug: false
+
+boards:
+  ia_furniture_ids:
+    - "terra_blocks:cutting_board"
+
+defaults:
+  tools:
+    - type: VANILLA
+      material: IRON_SWORD
+
+visual:
+  item_display:
+    scale: 0.75
+    y_offset: -0.425

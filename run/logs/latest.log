@@ -1,0 +1,13 @@
+[01:06:28] [ServerMain/INFO]: [bootstrap] Running Java 21 (OpenJDK 64-Bit Server VM 21.0.9+15-LTS; BellSoft null) on Windows 11 10.0 (amd64)
+[01:06:28] [ServerMain/INFO]: [bootstrap] Loading Paper 1.21.11-69-main@94d0c97 (2025-12-30T20:33:30Z) for Minecraft 1.21.11
+[01:06:29] [ServerMain/WARN]: [oshi.driver.windows.perfmon.PerfmonDisabled] Invalid registry value type detected for PerfOS counters. Should be REG_DWORD. Ignoring: HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\PerfOS\Performance\Disable Performance Counters.
+[01:06:30] [ServerMain/INFO]: [PluginInitializerManager] Initializing plugins...
+[01:06:32] [Paper Plugin Remapper Thread - 0/INFO]: [ReobfServer] Remapping server...
+[01:06:40] [Paper Plugin Remapper Thread - 0/INFO]: [ReobfServer] Done remapping server in 8188ms.
+[01:06:40] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Remapping plugin 'C:\Users\alexa\OneDrive\Desktop\SliceBoard-ia\build\libs\SliceBoard-ia-2.0.0.jar'...
+[01:06:40] [Paper Plugin Remapper Thread - 2/INFO]: [PluginRemapper] Done remapping plugin 'C:\Users\alexa\OneDrive\Desktop\SliceBoard-ia\build\libs\SliceBoard-ia-2.0.0.jar' in 200ms.
+[01:06:41] [ServerMain/INFO]: [PluginInitializerManager] Initialized 1 plugin
+[01:06:41] [ServerMain/INFO]: [PluginInitializerManager] Bukkit plugins (1):
+ - SliceBoard (2.0.0)
+[01:06:50] [ServerMain/WARN]: Failed to load eula.txt
+[01:06:50] [ServerMain/INFO]: You need to agree to the EULA in order to run the server. Go to eula.txt for more info.

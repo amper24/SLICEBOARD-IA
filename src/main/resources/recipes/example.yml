@@ -1,0 +1,12 @@
+recipes:
+  sliced_carrot:
+    input:
+      type: VANILLA
+      material: CARROT
+    outputs:
+      - item:
+          type: VANILLA
+          material: CARROT
+        min: 1
+        max: 2
+        chance: 1.0

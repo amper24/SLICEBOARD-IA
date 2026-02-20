@@ -1,0 +1,14 @@
+name: SliceBoard
+version: '${version}'
+main: dev.moonaticks.sliceboard.SliceBoardPlugin
+api-version: '1.21'
+depend: [ItemsAdder]
+permissions:
+  slice.reload:
+    description: Allow reloading SliceBoard
+    default: op
+commands:
+  slice:
+    description: SliceBoard command
+    usage: /slice reload
+    permission: slice.reload
